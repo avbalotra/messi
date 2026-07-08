@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+
+@theme {
+  --color-surface: #050505;
+  --color-surface-dim: #050505;
+  --color-surface-bright: #37393a;
+  --color-surface-container-lowest: #0c0f0f;
+  --color-surface-container-low: #1a1c1c;
+  --color-surface-container: #1e2020;
+  --color-surface-container-high: #282a2b;
+  --color-surface-container-highest: #333535;
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #c1c7d0;
+  --color-primary: #97ccfe;
+  --color-on-primary: #003353;
+  --color-primary-container: #75aadb;
+  --color-on-primary-container: #003e63;
+  --color-secondary: #e9c349;
+  --color-on-secondary: #3c2f00;
+  --color-secondary-container: #af8d11;
+  --color-on-secondary-container: #342800;
+  --color-background: #050505;
+  --color-on-background: #e2e2e2;
+  --color-tertiary: #c6c6c6;
+
+  --font-display-serif: 'Playfair Display', Georgia, serif;
+  --font-body-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Courier, monospace;
+
+  --spacing-stack-lg: clamp(4rem, 8vh, 8rem);
+  --spacing-stack-md: clamp(2rem, 4vh, 4rem);
+  --spacing-stack-sm: clamp(1rem, 2vh, 2rem);
+  --spacing-margin-desktop: 8vw;
+  --spacing-margin-mobile: 5vw;
+}
+
+/* Custom Volumetric and Interaction Styles */
+.glass-panel {
+  background: rgba(18, 20, 20, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(233, 195, 73, 0.35);
+  transform: translateY(-8px);
+}
+
+/* Volumetric Golden Spotlight Beam Glow behind silhouettes */
+.gold-glow-spotlight {
+  background: radial-gradient(circle at center, rgba(233, 195, 73, 0.15) 0%, rgba(233, 195, 73, 0.03) 50%, transparent 100%);
+  filter: blur(20px);
+}
+
+.blue-glow-spotlight {
+  background: radial-gradient(circle at center, rgba(116, 172, 223, 0.12) 0%, rgba(116, 172, 223, 0.02) 60%, transparent 100%);
+  filter: blur(20px);
+}
+
+.hero-gradient {
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.3) 0%, rgba(5, 5, 5, 0.7) 60%, #050505 100%);
+}
+
+.timeline-gradient {
+  background: linear-gradient(to bottom, transparent, #e9c349 20%, #75aadb 80%, transparent 100%);
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.4; }
+  80% { opacity: 0.4; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.animate-particle {
+  animation: float-particle var(--duration, 15s) linear var(--delay, 0s) infinite;
+}
+
+/* Custom Premium Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Custom cursor reset */
+body {
+  cursor: default;
+}
+
+/* Creative OS Fluid Typography classes */
+.typography-display {
+  font-family: var(--font-display-serif);
+  font-size: clamp(2.5rem, 5.5vw + 1rem, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 300;
+}
+
+.typography-body {
+  font-family: var(--font-body-sans);
+  font-size: clamp(0.95rem, 0.4vw + 0.8rem, 1.15rem);
+  line-height: 1.6;
+  letter-spacing: -0.010em;
+  font-weight: 400;
+}
+
+.typography-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
